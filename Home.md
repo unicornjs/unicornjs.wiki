@@ -1,4 +1,4 @@
-![The µnicorn wiki bar](https://github.com/lschans/unicorn/wiki/images/title-bar.png)
+![The µnicorn wiki bar](https://github.com/unicornjs/unicornjs/wiki/images/title-bar.png)
 
 * **Pages**
    * [About](about)

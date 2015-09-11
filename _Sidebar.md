@@ -1,4 +1,4 @@
-![The µnicorn logo](https://github.com/lschans/unicorn/wiki/images/logo-icon-128.png)
+![The µnicorn logo](https://github.com/unicornjs/unicornjs/wiki/images/logo-icon-128.png)
 
 * **Pages**
    * [About](about)

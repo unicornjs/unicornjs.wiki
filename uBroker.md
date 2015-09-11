@@ -1,5 +1,5 @@
 ## µBroker
-> **Location:** [/core-services/uBroker](https://github.com/lschans/unicorn/tree/master/node_modules/unicorn/core-services/uBroker)  
+> **Location:** [/core-services/uBroker](https://github.com/unicornjs/unicornjs/tree/master/node_modules/unicorn/core-services/uBroker)  
 **Requires:** 
 * [/..?](https://github.com/lschans/unicorn)
 

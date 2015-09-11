@@ -7,7 +7,7 @@ To make the config just a little bit smarter, we decided to create a config obje
 
 The image below will hopefully explain what we did
 
-![The µnicorn uConfig flow](https://github.com/lschans/unicorn/wiki/images/uConfig-flow.png)
+![The µnicorn uConfig flow](https://github.com/unicornjs/unicornjs/wiki/images/uConfig-flow.png)
 
 ### How to use uConfig
 uConfig is automatically loaded within the unicorn object and can be found at

@@ -20,7 +20,7 @@ Once the platform is up and running you can start using services, so what will h
 8. The client returns you the answer, sends an ACK to the broker and closes the response channel
 
 ### Services
-![The big picture](https://github.com/lschans/unicorn/wiki/images/big-picture.png)
+![The big picture](https://github.com/unicornjs/unicornjs/wiki/images/big-picture.png)
 
 ### So how does it work with multiple brokers and services?
 ... Add more text here
