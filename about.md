@@ -1,7 +1,5 @@
 ## About µnicornJS
 
->During the Dark Ages, when science famously took a back seat to illogical hunches, collections known as bestiaries listed the biological properties and medicinal use of known animals, which at the time included unicorns. It's in these collections that virgins were first described as having great power over the creatures. [Source: mentalfloss.com](http://mentalfloss.com/article/51424/10-magical-facts-about-unicorns)
-
 ### What is µnicorn?
 The idea behind µnicorn is to have a plug and play microservice platform that can be implemented by everyone who wants to start on using µServices. It doesn't matter if you already have a running project and want to offload 'the heavy stuff' to services. Or if you are starting a new project and want to go the µService way; all the way.
 

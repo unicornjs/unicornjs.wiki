@@ -1,4 +1,7 @@
 # ![unicorn basics](https://github.com/unicornjs/unicornjs/wiki/images/title-bar.png)
+
+>During the Dark Ages, when science famously took a back seat to illogical hunches, collections known as bestiaries listed the biological properties and medicinal use of known animals, which at the time included unicorns. It's in these collections that virgins were first described as having great power over the creatures. [Source: mentalfloss.com](http://mentalfloss.com/article/51424/10-magical-facts-about-unicorns)
+
 ## Lure the unicorn out of the bush
 * The unicorn micro-service infrastructure is a distributed way of delivering data and services redundant, reliable and multi-threaded.
 * Unicorn reduces the pain of micro-services and keeps the focus on the logic you need in your project.
