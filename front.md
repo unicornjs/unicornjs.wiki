@@ -38,7 +38,7 @@ The unicorn shell is a way to become part of your cluster of services. When you 
 The shell provides you with a default set of commands that allow you list, start, stop, reload etc. Each service also has the possibility to register custom functions to the shell. These functions can be used for control and/or debugging
 
 ## Default services
-### Broker
+### uBroker
 The broker is like a postoffice, you send a message with an address attached to it to the broker, and the broker will make sure that your message gets delivered to a recipient.
 So what makes this broker different from a normal SOA-Broker? With this broker you don't send a message to a person e.g. Message to John. We send a message that can be delivered to multiple persons.
 So we send a message to a function. e.g. Send a message to a painter, the broker will see which painter is free at the moment and delivers that message.
@@ -48,15 +48,13 @@ In unicorn there are always a couple of brokers, we recommend at least 3 of the 
 That way all brokers are processing jobs and we can speedup the delivery, even if somebody writes blocking code by accident.
 
 ## Unicorn modules
-### redis-mthread
+### uThread
 * A multi-threaded listener service for redis.
 * Every service has a redis-mthread and initialized by asking to the brokers for a channel.
 
-### bus-init
-* The unicorn service initializer, this module must be included in every service to inform the broker that we are up
-
-### bus-msg
+### uMsg
 * The unicorn message, this module provides services with a clean message
 
-### bus-talk
+### uTalk
 * The unicorn talk protocol, this module takes care of messages going over the bus
+* The unicorn service initializer, this module must be included in every service to inform the broker that we are up
