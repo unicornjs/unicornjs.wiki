@@ -8,7 +8,9 @@ UnicornJS is a plugin-microservice framework, written in nodejs. The philosophy 
 UnicornJS is build on top of Redis, and uses this for almost every part of communication and storage. The reason to use Redis for this is the wide range of features it offers and the fact that it's most cases already installed on servers.
 
 The basic idea of the system is that you use the unicorn to send a message to the frame work, have this message processed by services and receive an answer as soon as possible. The following picture makes this more clear.
+
 ![unicorn basics](https://github.com/unicornjs/unicornjs/wiki/images/service-dataflow.png)
+
 As shown in the picture, the message goes over the bus, thru a broker, to the service and takes the shortest route back.
 
 ## Is unicornJS stable and ready for production?
