@@ -76,8 +76,9 @@ node index.js
 You should now receive the answer `9` from the uMath service.
 
 ## But, but, but....
-Yes we know, there is a lot to do!! There are a lot of plans and we should make things a lot nicer.
-e.g. You probably think that the service call is a bit long at the moment, so do we. In the future there will be only 2 commands for the client. get() and getPromise(). And there is a lot more to improve, believe me, we can name more things that need improvement than you can.
+Yes we know, there is a lot to do!! There are a lot of ideas; and are going to make things a lot better.
+
+e.g. You probably think that the service call is a bit long at the moment; so do we. In the future there will be only 2 commands for the client: 'get()' and 'getPromise()'. And there is a lot more like that!! We can name more things that need improvement than you can.
 
 ## Like it so far and want to help?
 Contact us on github or **#unicornjs** on freenode. 
