@@ -1,5 +1,4 @@
 **Pages**
-* [About](about)
 * [How it works](working)
 * [Ideal starters setup](setup)
 * [Pro's and cons](prosCons)
@@ -8,6 +7,7 @@
 * [Definitions](definitions)
 * [Standards](standards)
 * [Special persons](specialPersons)
+* [About](about)
 
 **Tutorials and examples**
 * [getting started](getStarted)
