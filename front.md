@@ -1,60 +1,83 @@
-# ![unicorn basics](https://github.com/unicornjs/unicornjs/wiki/images/title-bar.png)
+# ![Top image](https://github.com/unicornjs/unicornjs/wiki/images/title-bar.png)
 
 >During the Dark Ages, when science famously took a back seat to illogical hunches, collections known as bestiaries listed the biological properties and medicinal use of known animals, which at the time included unicorns. It's in these collections that virgins were first described as having great power over the creatures. [Source: mentalfloss.com](http://mentalfloss.com/article/51424/10-magical-facts-about-unicorns)
 
-## Lure the unicorn out of the bush
-* The unicorn micro-service infrastructure is a distributed way of delivering data and services redundant, reliable and multi-threaded.
-* Unicorn reduces the pain of micro-services and keeps the focus on the logic you need in your project.
-* Unicorn is fully backed by Redis.
-* Unicorn is infinite scalable.
-* All services are 'hardened' out of the box
-* Services and threads automatically kill and respawn themselves, this prevents memory leaks, crashed services, and increases the overal stabilty of the platform
-* Hybrid service development, use nodejs, PHP, or some other language of choice
+## What is unicornJS?
+UnicornJS is a plugin-microservice framework, written in nodejs. The philosophy behind it is to have a ready to go framework that can be enrolled and scaled within in minutes; without the need of a lot of expertise; and without any single point of failure.
 
-## The basic idea
+UnicornJS is build on top of Redis, and uses this for almost every part of communication and storage. The reason to use Redis for this is the wide range of features it offers and the fact that it's most cases already installed on servers.
+
+The basic idea of the system is that you use the unicorn to send a message to the frame work, have this message processed by services and receive an answer as soon as possible. The following picture makes this more clear.
 ![unicorn basics](https://github.com/unicornjs/unicornjs/wiki/images/service-dataflow.png)
+As shown in the picture, the message goes over the bus, thru a broker, to the service and takes the shortest route back.
 
-## Unicorn pro's
-* Endless distribution of data as far as data centers reach 
+## Is unicornJS stable and ready for production?
+**NO IT IS NOT** We don't recommend you use it in production at this moment! We are testing it ourselves and we encourage you test it too on non critical systems. We would also be very happy if you share your test results with us.
 
-## Unicorn cons
-* Everything you send needs to be a string, so if you have a date-object you want to send, you need to convert this to a string first
-* Your server will be busy, even if there are no clients online/attached. This is because of management and scheduled restarts of services
+## How to get started?
+Make sure you have Redis running on the computer you are doing this test on, or on another you can connect to from the computer you are doing this test on.
 
-## Coding standards
-* Variables are CamelCased or camelCased
-* File and foldernames are separated with a - (dash)
-* Objects starting with a capital are 3rd party modules
-* Objects and variables starting with a lowercase letter are our own
+Create an empty folder on your computer, this will be your project root. Create an index.js, unicorn.js and an empty config.json. Now run `npm init` as you would normally do.
 
-## Hardened services
-Unicorn uses hardened services if you make use of the service template as provided by the unicorn. 
-What makes these services hardened? Services cluster themselves to threads, and by our recommendation every service should spawn at least 3 threads. 
-Since the forwarding of the service messages is done to the threads in a 'round robin' way, there is always a next free and available thread, this prevents a lot of blocking behaviour.
-Also if one thread crashes or fails, there are threads ready to process the same, or a next job.
+Install unicorn using npm.
+```
+npm install unicornjs
+```
 
-## Unicorn shell
-The unicorn shell is a way to become part of your cluster of services. When you are in your shell you are a service yourself, and are able to communicate with all of the services.
-The shell provides you with a default set of commands that allow you list, start, stop, reload etc. Each service also has the possibility to register custom functions to the shell. These functions can be used for control and/or debugging
+Now open the 3 files you just created in your editor of choice. and add the following code.
 
-## Default services
-### uBroker
-The broker is like a postoffice, you send a message with an address attached to it to the broker, and the broker will make sure that your message gets delivered to a recipient.
-So what makes this broker different from a normal SOA-Broker? With this broker you don't send a message to a person e.g. Message to John. We send a message that can be delivered to multiple persons.
-So we send a message to a function. e.g. Send a message to a painter, the broker will see which painter is free at the moment and delivers that message.
-What also differs from this broker system, is that the return message is not send via the broker, in the package we add a direct return address; see it as a postal pidgeon. The answer is attached to the pidgeon and will be returned to the sender directly.
+**index.js**
+```
+var config = require('./config.json'),
+    unicorn = require('unicornjs').client(config);
 
-In unicorn there are always a couple of brokers, we recommend at least 3 of the to stay redundant, even when 1 broker fails. But there is only 1 active broker. As soon as that broker receives a message, it passes the stick (active flag) to the next broker.
-That way all brokers are processing jobs and we can speedup the delivery, even if somebody writes blocking code by accident.
+unicorn.uTalk.sendMessage('uniTest', process.pid, {"input": 3}, {"service": "uMath", "function": 'multiply'}, function (answer) {
+    console.log(answer);
+});
+```
 
-## Unicorn modules
-### uThread
-* A multi-threaded listener service for redis.
-* Every service has a redis-mthread and initialized by asking to the brokers for a channel.
+**unicorn.js**
+```
+var config = require('./config.json'),
+    unicorn = require('unicornjs').system(config);
 
-### uMsg
-* The unicorn message, this module provides services with a clean message
+unicorn.on('ready', function () {
+    unicorn.start();
+});
+```
 
-### uTalk
-* The unicorn talk protocol, this module takes care of messages going over the bus
-* The unicorn service initializer, this module must be included in every service to inform the broker that we are up
+**config.json**
+```
+{
+  "redis":[
+    {"server":"127.0.0.1","port":6379}
+  ],
+  "cluster":{
+    "threads":4,
+    "maxThreads":8
+  },
+  "server":{
+    "name":"srv1",
+    "address":"0.0.0.0"
+  }
+}
+```
+
+Save your files and run the unicorn, wait until the comment flood stops and stabilises.
+```
+node unicorn.js
+```
+
+Open a second terminal and run the index.
+```
+node index.js
+```
+
+You should now receive the answer `9` from the uMath service.
+
+## But, but, but....
+Yes we know, there is a lot to do!! There are a lot of plans and we should make things a lot nicer.
+e.g. You probably think that the service call is a bit long at the moment, so do we. In the future there will be only 2 commands for the client. get() and getPromise(). And there is a lot more to improve, believe me, we can name more things that need improvement than you can.
+
+## Like it so far and want to help?
+Contact us on github or **#unicornjs** on freenode. 
