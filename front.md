@@ -31,11 +31,15 @@ Now open the 3 files you just created in your editor of choice. and add the foll
 **index.js**
 ```
 var config = require('./config.json'),
-    unicorn = require('unicornjs').client(config);
+   unicorn = require('unicornjs').client(config);
 
-unicorn.uTalk.sendMessage('uniTest', process.pid, {"input": 3}, {"service": "uMath", "function": 'multiply'}, function (answer) {
-    console.log(answer);
-});
+unicorn.on('ready', function () {
+   unicorn.uTalk.sendMessage('uniTest', process.pid, {"input": 3}, {"service": "uMath", "function": 'multiply'}, function (answer) {
+      console.log(answer);
+   });
+})
+
+
 ```
 
 **unicorn.js**
