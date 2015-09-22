@@ -63,9 +63,20 @@ unicorn.on('ready', function () {
     "maxThreads":8
   },
   "server":{
-    "name":"srv1",
+    "name":"srv01",
     "address":"0.0.0.0"
-  }
+  },
+  "brokers":{
+    "amount":3
+  },
+  "services":[
+    {
+      "serviceName":"uMath",
+      "type":"coreService",
+      "initWait":false,
+      "amount":2
+    }
+  ]
 }
 ```
 
@@ -80,6 +91,13 @@ node index.js
 ```
 
 You should now receive the answer `9` from the uMath service.
+```
+Client ready
+Config channels released
+{ value: { answer: 9 } }
+```
+
+Congratulations, you just used your first unicorn service.
 
 ## But, but, but....
 Yes we know, there is a lot to do!! There are a lot of ideas; and are going to make things a lot better.
